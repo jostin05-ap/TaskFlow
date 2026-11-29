@@ -72,3 +72,15 @@ TaskFlow consulta las tareas de JSONPlaceholder usando Dio.
 - **Éxito:** con internet y `userId = 2`, la API devuelve tareas y se muestran en el listado.
 - **Lista vacía:** cambié temporalmente `userId` a `9999`. La respuesta fue una lista vacía y apareció “Todavía no hay tareas para mostrar”. Después restauré `userId = 2`.
 - **Error y reintento:** desconecté temporalmente internet y pulsé Actualizar. Apareció “No se pudieron cargar las tareas” y el botón “Reintentar”. Volví a conectar internet y pulsé “Reintentar”; las tareas regresaron sin reiniciar la aplicación.
+
+## Sesión 10: Operaciones con tareas
+
+TaskFlow permite:
+
+- Crear tareas desde el formulario.
+- Editar el título de una tarea.
+- Eliminar una tarea después de confirmar.
+
+La aplicación usa la API `https://jsonplaceholder.typicode.com` mediante POST, PATCH y DELETE. Esta API simula los cambios, pero no los guarda; al recargar, pueden volver a aparecer los datos originales.
+
+Para comprobarlo, se probaron las acciones de crear, editar y eliminar tareas.
