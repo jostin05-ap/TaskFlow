@@ -84,3 +84,11 @@ TaskFlow permite:
 La aplicación usa la API `https://jsonplaceholder.typicode.com` mediante POST, PATCH y DELETE. Esta API simula los cambios, pero no los guarda; al recargar, pueden volver a aparecer los datos originales.
 
 Para comprobarlo, se probaron las acciones de crear, editar y eliminar tareas.
+
+## Sesión 11: Manejo de errores
+
+TaskFlow muestra mensajes comprensibles cuando falla la conexión o la API. También permite reintentar la carga de tareas y evita repetir operaciones mientras están en curso.
+
+Se comprobó el timeout al desconectar internet, el error HTTP 404 usando temporalmente una ruta incorrecta y la recuperación al restaurar `/todos`.
+
+Se incluyen capturas de los dos errores y de la lista recuperada.

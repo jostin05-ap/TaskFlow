@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import 'tasks_view_model.dart';
 import 'task_form_screen.dart';
+import 'tasks_view_model.dart';
 
 class TaskListScreen extends StatelessWidget {
   const TaskListScreen({super.key});
@@ -26,28 +26,34 @@ class TaskListScreen extends StatelessWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () async {
-          final draft = await context.push<TaskDraft>('/new');
-          if (!context.mounted || draft == null) return;
-          try {
-            await context.read<TasksViewModel>().createTask(
-              draft.title,
-              draft.description,
-              draft.priority,
-            );
-            if (context.mounted)
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(const SnackBar(content: Text('Tarea creada')));
-          } catch (_) {
-            if (context.mounted)
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('No se pudo crear la tarea')),
-              );
-          }
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Formulario válido: ${draft.title}')),
-          );
-        },
+        onPressed: viewModel.isSaving
+            ? null
+            : () async {
+                final draft = await context.push<TaskDraft>('/new');
+                if (!context.mounted || draft == null) return;
+
+                try {
+                  await context.read<TasksViewModel>().createTask(
+                    draft.title,
+                    draft.description,
+                    draft.priority,
+                  );
+
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Tarea creada')),
+                    );
+                  }
+                } catch (_) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('No se pudo crear la tarea'),
+                      ),
+                    );
+                  }
+                }
+              },
         icon: const Icon(Icons.add),
         label: const Text('Nueva tarea'),
       ),
@@ -59,6 +65,7 @@ class TaskListScreen extends StatelessWidget {
     if (viewModel.isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
+
     if (viewModel.errorMessage != null) {
       return Center(
         child: Column(
@@ -74,6 +81,7 @@ class TaskListScreen extends StatelessWidget {
         ),
       );
     }
+
     if (viewModel.isEmpty) {
       return Center(
         child: Column(
@@ -98,6 +106,7 @@ class TaskListScreen extends StatelessWidget {
         itemCount: viewModel.tasks.length,
         itemBuilder: (context, index) {
           final task = viewModel.tasks[index];
+
           return Card(
             child: ListTile(
               leading: Icon(
