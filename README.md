@@ -92,3 +92,16 @@ TaskFlow muestra mensajes comprensibles cuando falla la conexión o la API. Tamb
 Se comprobó el timeout al desconectar internet, el error HTTP 404 usando temporalmente una ruta incorrecta y la recuperación al restaurar `/todos`.
 
 Se incluyen capturas de los dos errores y de la lista recuperada.
+
+## Sesión 12: Pruebas
+
+TaskFlow incluye pruebas para:
+
+- La conversión de datos JSON al modelo `Task`.
+- El estado vacío y los errores de carga en `TasksViewModel`.
+- La validación del título en el formulario.
+- La pantalla cuando no hay tareas.
+
+Las pruebas usan un Repository falso, así que no necesitan conexión a internet.
+
+Verificación: `flutter test` — 5 pruebas pasaron.
