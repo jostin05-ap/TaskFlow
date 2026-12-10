@@ -152,7 +152,10 @@ dart format lib test
 flutter analyze
 flutter test
 Capturas
-![alt text](LISTA.png)
-![alt text](DETALLE.png)
-![alt text](FORMULARIO.png)
-![alt text](ERROR.png)
+![Lista de tareas](LISTA.png)
+
+![Detalle](DETALLE.png)
+
+![Formulario](FORMULARIO.png)
+
+![Manejo de errores](ERROR.png)
