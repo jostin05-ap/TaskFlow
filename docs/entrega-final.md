@@ -3,7 +3,7 @@
 ## 1. Proyecto
 
 - Repositorio: https://github.com/jostin05-ap/TaskFlow
-- APK: archivo `app-release.apk`, adjunto con la entrega.
+- APK: [Descargar TaskFlow 1.0.0]https://github.com/jostin05-ap/TaskFlow/releases/tag/v1.0.0.
 - Problema que resuelve: las actividades universitarias pueden quedar repartidas entre clases y plataformas, lo que dificulta recordar cuáles siguen pendientes. TaskFlow reúne las tareas en una lista y permite consultar sus detalles.
 - Usuario objetivo: estudiantes universitarios que organizan entregas, exámenes y actividades semanales.
 - Historial: el repositorio muestra al menos 16 commits del curso en la sección **Commits** de GitHub.
